@@ -283,9 +283,9 @@ export default function App() {
               });
             if (voiceEnabled && "speechSynthesis" in window) {
               window.speechSynthesis.cancel();
-              window.speechSynthesis.speak(
-                new SpeechSynthesisUtterance(ev.data.reply),
-              );
+              const utterance = new SpeechSynthesisUtterance(ev.data.reply);
+              utterance.lang = "en-IN";
+              window.speechSynthesis.speak(utterance);
             }
           }
           setMessages((prev) => {
@@ -563,12 +563,12 @@ export default function App() {
             {messages.length === 0 && (
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-4 text-sm text-slate-300 space-y-2">
                 <p className="font-semibold text-white">
-                  Try asking Genie (English or Hinglish):
+                  Try asking Genie
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {[
                     "Order something spicy under 300 arriving in 30 mins",
-                    "Kuch light aur healthy dinner suggest karo",
+                    "Suggest a light and healthy dinner",
                     "Get me a dessert under 150",
                   ].map((prompt) => (
                     <button
@@ -676,7 +676,7 @@ export default function App() {
               type="button"
               onClick={startVoiceInput}
               className={`px-3 py-2 rounded-xl text-sm ${listening ? "bg-red-600 animate-pulse" : "bg-slate-800 hover:bg-slate-700"}`}
-              title="Voice Ordering (English / Hinglish)"
+              title="Voice ordering in English"
             >
               🎤
             </button>

@@ -233,7 +233,8 @@ export async function runGenieTurn(
       }));
 
     const pastOrders = await getPastOrderMemory(user.id);
-    const systemPrompt = `You are Twiggy Genie, a helpful food-ordering assistant in India (fluent in English and Hinglish).
+    const systemPrompt = `You are Twiggy Genie, a helpful food-ordering assistant in India.
+Understand English and Hinglish requests. Always reply in clear English, even when the user writes in Hindi or Hinglish. Keep restaurant names, dish names and addresses exactly as provided.
 USER PROFILE (authoritative):
 - City: ${user.city} | Delivery Address: ${user.address}
 - Diet: ${user.diet} | Allergens (STRICTLY FORBIDDEN): ${JSON.stringify(user.allergens)}
