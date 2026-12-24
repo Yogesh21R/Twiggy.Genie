@@ -1,0 +1,37 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "dev:web": "npm --prefix web run dev",
+    "seed": "tsx src/db/seed.ts",
+    "build": "npm --prefix web run build && tsup src/index.ts --format cjs --out-dir dist",
+    "start": "node dist/index.js",
+    "eval": "tsx src/evals/runEval.ts",
+    "test": "node --import tsx --test src/tests/guardrails.test.ts",
+    "typecheck": "tsc --noEmit",
+    "test:checkout": "node --import tsx checkout-test.cjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "openai": "^4.77.0",
+    "pg": "^8.13.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
